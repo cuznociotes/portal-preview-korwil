@@ -1,9 +1,9 @@
 export default async function handler(req, res) {
   const { id } = req.query;
-  
-  // URL /exec Google Apps Script portal Anda
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbxnQgZloHXSfa_L87QfUcImJW5loC1nsPuHLRQ_viCDYzE34Gns2DwZH5v2cXddCwAh6g/exec";
-  const targetUrl = `${GAS_URL}?id=${encodeURIComponent(id || '')}`;
+
+  // URL /exec asli Google Apps Script Anda (sudah diperbaiki: l kecil pada UclmJW5)
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbxnQgZloHXSfa_L87QfUclmJW5loC1nsPuHLRQ_viCDYzE34Gns2DwZH5v2cXddCwAh6g/exec";
+  const targetUrl = `${GAS_URL}?berita=${encodeURIComponent(id || '')}`;
 
   let title = "Korwilcam Kedungreja";
   let description = "Baca berita kegiatan terbaru.";
