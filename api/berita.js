@@ -1,7 +1,6 @@
 export default async function handler(req, res) {
   const { id } = req.query;
 
-  // URL /exec asli Google Apps Script Anda (sudah diperbaiki: l kecil pada UclmJW5)
   const GAS_URL = "https://script.google.com/macros/s/AKfycbxnQgZloHXSfa_L87QfUclmJW5loC1nsPuHLRQ_viCDYzE34Gns2DwZH5v2cXddCwAh6g/exec";
   const targetUrl = `${GAS_URL}?berita=${encodeURIComponent(id || '')}`;
 
@@ -10,7 +9,10 @@ export default async function handler(req, res) {
   let image = "";
 
   try {
-    const response = await fetch(`${GAS_URL}?mode=meta&id=${encodeURIComponent(id || '')}`);
+    const response = await fetch(`${GAS_URL}?mode=meta&id=${encodeURIComponent(id || '')}`, {
+      redirect: 'follow',
+      headers: { 'User-Agent': 'Mozilla/5.0' }
+    });
     const data = await response.json();
     if (data.title) title = data.title;
     if (data.description) description = data.description;
@@ -20,6 +22,7 @@ export default async function handler(req, res) {
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');
   res.status(200).send(`<!DOCTYPE html>
 <html lang="id">
 <head>
